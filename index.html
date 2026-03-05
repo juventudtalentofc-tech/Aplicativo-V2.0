@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4361ee">
+    <title>Proyecto Responsivo Completo</title>
+    
+    <style>
+        /* ========== RESET Y VARIABLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4cc9f0;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ========== UTILIDADES ========== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ========== HEADER Y NAVEGACIÓN ========== */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo-img {
+            width: 150px;
+            height: auto;
+        }
+
+        /* Menú hamburguesa */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        .hamburger-line {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 5px 0;
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .menu-toggle.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-list a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .nav-list a:hover {
+            color: var(--primary-color);
+            background: var(--light-bg);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+
+        /* ========== BOTONES ========== */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            margin: 5px;
+            min-width: 150px;
+            text-align: center;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-color);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* ========== GRID RESPONSIVO ========== */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 50px;
+            color: var(--primary-color);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .card-text {
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            margin-bottom: 20px;
+        }
+
+        /* ========== FLEXBOX RESPONSIVO ========== */
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .flex-item {
+            flex: 1 1 300px;
+            min-width: 250px;
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .flex-item:hover {
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .icon {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* ========== FORMULARIO RESPONSIVO ========== */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            transition: var(--transition);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .form-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--text-color);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+        }
+
+        /* ========== MEDIA QUERIES - MÓVIL ========== */
+        @media screen and (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 400px;
+                height: 100vh;
+                background: var(--white);
+                padding: 80px 20px 20px;
+                transition: right 0.3s ease;
+                box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-list a {
+                display: block;
+                padding: 15px;
+                font-size: 1.1rem;
+            }
+
+            .header-container {
+                height: 70px;
+            }
+
+            .logo-img {
+                width: 120px;
+            }
+
+            .hero {
+                padding: 40px 0;
+            }
+
+            .btn {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .grid {
+                gap: 20px;
+            }
+
+            .footer-grid {
+                gap: 30px;
+            }
+        }
+
+        /* ========== MEDIA QUERIES - TABLET ========== */
+        @media screen and (min-width: 769px) and (max-width: 1024px) {
+            .container {
+                padding: 0 30px;
+            }
+
+            .grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        /* ========== MEDIA QUERIES - PANTALLAS GRANDES ========== */
+        @media screen and (min-width: 1200px) {
+            .container {
+                max-width: 1400px;
+            }
+        }
+
+        /* ========== TOUCH OPTIMIZATIONS ========== */
+        @media (hover: none) and (pointer: coarse) {
+            .btn,
+            .nav-list a,
+            .card {
+                cursor: default;
+            }
+
+            .btn:active {
+                transform: scale(0.98);
+            }
+
+            .nav-list a:active {
+                background: var(--light-bg);
+            }
+        }
+
+        /* ========== ACCESIBILIDAD ========== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            border: 0;
+        }
+
+        /* ========== ANIMACIONES ========== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER CON MENÚ HAMBURGUESA -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="/">
+                    <img src="https://via.placeholder.com/150x50/4361ee/ffffff?text=LOGO" alt="Logo" class="logo-img">
+                </a>
+            </div>
+            
+            <!-- Botón menú hamburguesa -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Menú" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            
+            <!-- Navegación -->
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="active">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1 class="fade-in">Bienvenido a mi Proyecto Responsivo</h1>
+            <p class="fade-in">Diseñado para verse perfecto en todos los dispositivos: móviles, tablets y pantallas grandes</p>
+            <div class="fade-in">
+                <a href="#contacto" class="btn btn-primary">Comenzar</a>
+                <a href="#servicios" class="btn btn-secondary">Ver más</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SERVICIOS CON GRID -->
+    <section id="servicios" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="grid">
+                <!-- Card 1 -->
+                <div class="card">
+                    <img src="https://via.placeholder.com/400x250/4361ee/ffffff?text=Diseño+Web" alt="Diseño Web" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Diseño Web</h3>
+                        <p class="card-text">Creamos sitios web responsivos que se adaptan perfectamente a cualquier dispositivo.</p>
+                        <a href="#" class="btn btn-primary">Saber más</a>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="card">
+                    <img src="https://via.placeholder.com/400x250/3f37c9/ffffff?text=Desarrollo" alt="Desarrollo" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Desarrollo</h3>
+                        <p class="card-text">Desarrollamos aplicaciones web modernas con las últimas tecnologías.</p>
+                        <a href="#" class="btn btn-primary">Saber más</a>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="card">
+                    <img src="https://via.placeholder.com/400x250/4cc9f0/ffffff?text=Marketing" alt="Marketing" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Marketing Digital</h3>
+                        <p class="card-text">Estrategias digitales para hacer crecer tu negocio online.</p>
+                        <a href="#" class="btn btn-primary">Saber más</a>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="card">
+                    <img src="https://via.placeholder.com/400x250/4895ef/ffffff?text=SEO" alt="SEO" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">SEO</h3>
+                        <p class="card-text">Optimización para motores de búsqueda y mejora de visibilidad.</p>
+                        <a href="#" class="btn btn-primary">Saber más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CARACTERÍSTICAS CON FLEXBOX -->
+    <section id="nosotros" class="section" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegirnos?</h2>
+            <div class="flex-container">
+                <div class="flex-item">
+                    <div class="icon">📱</div>
+                    <h3>Diseño Responsive</h3>
+                    <p>Tu sitio se verá perfecto en cualquier dispositivo, desde móviles hasta pantallas 4K.</p>
+                </div>
+                <div class="flex-item">
+                    <div class="icon">⚡</div>
+                    <h3>Rendimiento</h3>
+                    <p>Optimizamos la velocidad de carga para una mejor experiencia de usuario.</p>
+                </div>
+                <div class="flex-item">
+                    <div class="icon">🎨</div>
+                    <h3>Diseño Moderno</h3>
+                    <p>Utilizamos las últimas tendencias en diseño web para un resultado profesional.</p>
+                </div>
+                <div class="flex-item">
+                    <div class="icon">🔒</div>
+                    <h3>Seguridad</h3>
+                    <p>Implementamos las mejores prácticas de seguridad en todos nuestros proyectos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PORTFOLIO -->
+    <section id="portfolio" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestro Portfolio</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://via.placeholder.com/400x300/4361ee/ffffff?text=Proyecto+1" alt="Proyecto 1" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Proyecto 1</h3>
+                        <p class="card-text">Sitio web corporativo responsive</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/400x300/3f37c9/ffffff?text=Proyecto+2" alt="Proyecto 2" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Proyecto 2</h3>
+                        <p class="card-text">E-commerce responsive</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/400x300/4cc9f0/ffffff?text=Proyecto+3" alt="Proyecto 3" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Proyecto 3</h3>
+                        <p class="card-text">Aplicación web progresiva</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO CON FORMULARIO -->
+    <section id="contacto" class="section" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <div class="form-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="nombre" class="form-label">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Tu nombre" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Correo electrónico</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="tu@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefono" class="form-label">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" class="form-input" placeholder="Tu teléfono">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mensaje" class="form-label">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" class="form-textarea" placeholder="Escribe tu mensaje..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="form-btn" id="submitBtn">Enviar mensaje</button>
+                </form>
+                <div id="formMessage" style="margin-top: 20px; text-align: center;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Sobre Nosotros</h3>
+                    <p style="color: #ccc; font-size: clamp(0.9rem, 2vw, 1rem);">Somos expertos en desarrollo web responsive, creando experiencias digitales perfectas para todos los dispositivos.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li>📞 +34 123 456 789</li>
+                        <li>✉️ info@ejemplo.com</li>
+                        <li>📍 Madrid, España</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Síguenos</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Proyecto Responsivo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ========== MENÚ HAMBURGUESA ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            const menuLinks = document.querySelectorAll('.nav-list a');
+            
+            // Abrir/cerrar menú
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const isActive = navMenu.classList.contains('active');
+                
+                navMenu.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+                
+                // Actualizar atributo aria-expanded
+                const expanded = navMenu.classList.contains('active');
+                menuToggle.setAttribute('aria-expanded', expanded);
+                
+                // Bloquear scroll del body cuando el menú está abierto
+                document.body.style.overflow = expanded ? 'hidden' : '';
+            });
+            
+            // Cerrar menú al hacer clic en un enlace
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                });
+            });
+            
+            // Cerrar menú al hacer clic fuera
+            document.addEventListener('click', function(e) {
+                if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                    navMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            // Cerrar menú al redimensionar la ventana (si está en desktop)
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            // ========== DETECCIÓN DE DISPOSITIVO ==========
+            function detectDevice() {
+                const width = window.innerWidth;
+                const deviceInfo = document.createElement('div');
+                deviceInfo.style.position = 'fixed';
+                deviceInfo.style.bottom = '10px';
+                deviceInfo.style.right = '10px';
+                deviceInfo.style.background = 'rgba(0,0,0,0.8)';
+                deviceInfo.style.color = 'white';
+                deviceInfo.style.padding = '5px 10px';
+                deviceInfo.style.borderRadius = '5px';
+                deviceInfo.style.fontSize = '12px';
+                deviceInfo.style.zIndex = '9999';
+                
+                if (width < 768) {
+                    deviceInfo.textContent = '📱 Móvil';
+                } else if (width < 1024) {
+                    deviceInfo.textContent = '📟 Tablet';
+                } else {
+                    deviceInfo.textContent = '💻 Desktop';
+                }
+                
+                // Remover info anterior si existe
+                const oldInfo = document.querySelector('.device-info');
+                if (oldInfo) {
+                    oldInfo.remove();
+                }
+                
+                deviceInfo.classList.add('device-info');
+                document.body.appendChild(deviceInfo);
+            }
+            
+            // Detectar dispositivo al cargar y al redimensionar
+            detectDevice();
+            window.addEventListener('resize', detectDevice);
+            
+            // ========== VALIDACIÓN DE FORMULARIO ==========
+            const contactForm = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const formMessage = document.getElementById('formMessage');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Validación básica
+                    const nombre = document.getElementById('nombre').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const mensaje = document.getElementById('mensaje').value.trim();
+                    
+                    if (!nombre || !email || !mensaje) {
+                        showMessage('Por favor, completa todos los campos requeridos', 'error');
+                        return;
+                    }
+                    
+                    if (!isValidEmail(email)) {
+                        showMessage('Por favor, ingresa un email válido', 'error');
+                        return;
+                    }
+                    
+                    // Simular envío
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Enviando...';
+                    
+                    setTimeout(() => {
+                        showMessage('¡Mensaje enviado con éxito! Te contactaremos pronto.', 'success');
+                        contactForm.reset();
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Enviar mensaje';
+                    }, 1500);
+                });
+            }
+            
+            function isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            function showMessage(msg, type) {
+                formMessage.textContent = msg;
+                formMessage.style.color = type === 'success' ? '#28a745' : '#dc3545';
+                formMessage.style.fontWeight = 'bold';
+                
+                setTimeout(() => {
+                    formMessage.textContent = '';
+                }, 5000);
+            }
+            
+            // ========== DESTACAR ENLACE ACTIVO ==========
+            const sections = document.querySelectorAll('section[id]');
+            
+            function highlightActiveLink() {
+                const scrollY = window.pageYOffset;
+                
+                sections.forEach(section => {
+                    const sectionHeight = section.offsetHeight;
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        document.querySelectorAll('.nav-list a').forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', highlightActiveLink);
+            
+            // ========== SCROLL SUAVE ==========
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // ========== DETECTAR ORIENTACIÓN DEL DISPOSITIVO ==========
+            function handleOrientation() {
+                if (window.innerHeight > window.innerWidth) {
+                    console.log('Orientación: vertical');
+                } else {
+                    console.log('Orientación: horizontal');
+                }
+            }
+            
+            window.addEventListener('resize', handleOrientation);
+            handleOrientation();
+            
+            // ========== CARGAR MÁS CONTENIDO (OPCIONAL) ==========
+            // Simular carga de más elementos cuando se hace scroll cerca del final
+            function checkScroll() {
+                const scrollPosition = window.innerHeight + window.pageYOffset;
+                const documentHeight = document.documentElement.scrollHeight;
+                
+                if (scrollPosition >= documentHeight - 500) {
+                    console.log('Cerca del final - Podrías cargar más contenido aquí');
+                }
+            }
+            
+            window.addEventListener('scroll', checkScroll);
+            
+            // ========== OPTIMIZACIÓN PARA TÁCTIL ==========
+            if ('ontouchstart' in window) {
+                document.body.classList.add('touch-device');
+            }
+            
+            // ========== PREFIERE MOVIMIENTO REDUCIDO ==========
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            
+            if (prefersReducedMotion.matches) {
+                document.documentElement.style.scrollBehavior = 'auto';
+            }
+        });
+    </script>
+    
+    <!-- Estilos adicionales para el enlace activo -->
+    <style>
+        .nav-list a.active {
+            color: var(--primary-color);
+            background: var(--light-bg);
+        }
+        
+        .touch-device .btn:hover {
+            transform: none;
+        }
+        
+        .device-info {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        
+        /* Optimizaciones de rendimiento */
+        img {
+            loading: lazy;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        
+        /* Print styles */
+        @media print {
+            .header,
+            .footer,
+            .btn,
+            .form-btn,
+            .menu-toggle {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+        }
+    </style>
+</body>
+</html>
